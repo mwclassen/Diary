@@ -1,0 +1,44 @@
+{
+  "name": "ours",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n web,api -c blue,green npm:dev:web npm:dev:api",
+    "dev:web": "vite",
+    "dev:api": "node --watch server/index.js",
+    "icons": "node scripts/make-icons.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "vapid": "node scripts/vapid.js",
+    "reset-password": "node scripts/reset-password.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "multer": "^1.4.5-lts.2",
+    "pg": "^8.16.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "web-push": "^3.6.7"
+  },
+  "optionalDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  },
+  "devDependencies": {
+    "@fontsource/fraunces": "^5.2.0",
+    "@fontsource/outfit": "^5.2.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "vite": "^6.3.0",
+    "vite-plugin-pwa": "^1.0.0",
+    "workbox-core": "^7.3.0",
+    "workbox-precaching": "^7.3.0"
+  }
+}
